@@ -1,0 +1,18 @@
+# Checks that .gitignore keeps the secrets block last and only re-includes
+# `.example` files inside it.
+# Required check name: `gitignore / check`.
+name: gitignore
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gitignore:
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/gitignore-check.yml@10e75fb3cb640fe4450bc03f89dec6a297648de0 # v0.7.0
