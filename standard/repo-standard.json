@@ -1,0 +1,24 @@
+{
+  "comment": "One list of what every polinom-io repo has, read by the org's audit and setup tooling. severity: required fails the audit, report only lists it until each repo has it. kind file: some path in `paths` exists; kind calls: some workflow calls the shared workflow `workflow` of px-workflows-public. applies: all, public or private. scope org-defaults: checked only in the .github repo (community health files that every repo inherits).",
+  "elements": [
+    { "id": "business-rules", "kind": "file", "paths": [".ai/business-rules.md"], "applies": "all", "severity": "report" },
+    { "id": "project-overview", "kind": "file", "paths": [".ai/project-overview.md"], "applies": "all", "severity": "report" },
+    { "id": "codeowners", "kind": "file", "paths": [".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS"], "applies": "all", "severity": "required" },
+    { "id": "dependabot", "kind": "file", "paths": [".github/dependabot.yml"], "applies": "all", "severity": "required" },
+    { "id": "pull-request-template", "kind": "file", "paths": [".github/pull_request_template.md"], "applies": "all", "severity": "required", "scope": "org-defaults" },
+    { "id": "gitignore", "kind": "file", "paths": [".gitignore"], "applies": "all", "severity": "required" },
+    { "id": "release-manifest", "kind": "file", "paths": [".release-please-manifest.json"], "applies": "all", "severity": "report" },
+    { "id": "agents", "kind": "file", "paths": ["AGENTS.md"], "applies": "all", "severity": "required" },
+    { "id": "claude", "kind": "file", "paths": ["CLAUDE.md"], "applies": "all", "severity": "required" },
+    { "id": "contributing", "kind": "file", "paths": ["CONTRIBUTING.md"], "applies": "all", "severity": "required", "scope": "org-defaults" },
+    { "id": "license", "kind": "file", "paths": ["LICENSE"], "applies": "public", "severity": "required" },
+    { "id": "readme", "kind": "file", "paths": ["README.md"], "applies": "all", "severity": "required" },
+    { "id": "roadmap", "kind": "file", "paths": ["ROADMAP.md"], "applies": "all", "severity": "report" },
+    { "id": "security-policy", "kind": "file", "paths": ["SECURITY.md"], "applies": "all", "severity": "required", "scope": "org-defaults" },
+    { "id": "release-config", "kind": "file", "paths": ["release-please-config.json"], "applies": "all", "severity": "report" },
+    { "id": "gate-caller", "kind": "calls", "workflow": "gate.yml", "applies": "all", "severity": "report" },
+    { "id": "gitignore-caller", "kind": "calls", "workflow": "gitignore-check.yml", "applies": "all", "severity": "required" },
+    { "id": "pr-standard-caller", "kind": "calls", "workflow": "pr-standard.yml", "applies": "all", "severity": "required" },
+    { "id": "security-caller", "kind": "calls", "workflow": "security.yml", "applies": "all", "severity": "required" }
+  ]
+}
