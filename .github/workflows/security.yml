@@ -17,4 +17,4 @@ jobs:
   security:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@10e75fb3cb640fe4450bc03f89dec6a297648de0 # v0.7.0
+    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@a4b5045c96c9cf4b33bd6ba3d85f2f3b36a813b1 # v0.19.0
