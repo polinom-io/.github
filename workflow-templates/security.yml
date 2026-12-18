@@ -1,6 +1,6 @@
-# Security scans from the shared reusable workflow: gitleaks over the full git history
-# (job `secrets`) and OSV-Scanner on lockfiles (job `dependencies`, fails at CVSS >= 7).
-# Make "security / secrets" and "security / dependencies" required checks.
+# Security scans from the shared reusable workflow: a secret scan over the full git history
+# and OSV-Scanner on lockfiles (fails at CVSS >= 7), as one job, `scan`.
+# Make "security / scan" a required check.
 name: security
 
 on:
@@ -17,4 +17,4 @@ jobs:
   security:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@10e75fb3cb640fe4450bc03f89dec6a297648de0 # v0.7.0
+    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
