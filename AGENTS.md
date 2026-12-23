@@ -6,6 +6,8 @@ Public Polinom.io organization defaults: community health files, the profile REA
 
 Polinom.io rules are synced into `.ai/` and edited centrally, not here. Load them lazily:
 
+1. `.ai/project-overview.md`: before planning, scoping or explaining work in this repo (repo-owned, not synced).
+
 <!-- px-ai-index:start. Managed by the Polinom.io context sync from each file's trigger; don't edit inside. -->
 Always loaded (read them first if your harness has not):
 
