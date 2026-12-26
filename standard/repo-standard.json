@@ -1,5 +1,5 @@
 {
-  "comment": "One list of what every polinom-io repo has, read by the org's audit and setup tooling. severity: required fails the audit, report only lists it until each repo has it. kind file: some path in `paths` exists; kind calls: some workflow calls the shared workflow `workflow` of px-workflows-public; kind concurrency: the workflow that calls the shared `workflow` has a top-level `concurrency:` block whose cancel-in-progress cancels only on synchronize (px-workflows-public README, section CI gate). applies: all, public, private, or has-lockfile (only repos that commit a lockfile covered by the shared lockfiles-check; a Terraform lock does not count). scope org-defaults: checked only in the .github repo (community health files that every repo inherits).",
+  "comment": "One list of what every polinom-io repo has, read by the org's audit and setup tooling. severity: required fails the audit, report only lists it until each repo has it. kind file: some path in `paths` exists; kind calls: some workflow calls the shared workflow `workflow` of px-workflows-public, or the optional `bundle`: another shared workflow (`bundle.workflow`) that runs the same check, called by a job that sets its input `bundle.input` to true; kind concurrency: the workflow that calls the shared `workflow` has a top-level `concurrency:` block whose cancel-in-progress cancels only on synchronize (px-workflows-public README, section CI gate). applies: all, public, private, or has-lockfile (only repos that commit a lockfile covered by the shared lockfiles-check; a Terraform lock does not count). scope org-defaults: checked only in the .github repo (community health files that every repo inherits).",
   "elements": [
     { "id": "business-rules", "kind": "file", "paths": [".ai/business-rules.md"], "applies": "all", "severity": "report" },
     { "id": "project-overview", "kind": "file", "paths": [".ai/project-overview.md"], "applies": "all", "severity": "report" },
@@ -18,8 +18,8 @@
     { "id": "security-policy", "kind": "file", "paths": ["SECURITY.md"], "applies": "all", "severity": "required", "scope": "org-defaults" },
     { "id": "release-config", "kind": "file", "paths": ["release-please-config.json"], "applies": "all", "severity": "report" },
     { "id": "gate-caller", "kind": "calls", "workflow": "gate.yml", "applies": "all", "severity": "report" },
-    { "id": "gitignore-caller", "kind": "calls", "workflow": "gitignore-check.yml", "applies": "all", "severity": "required" },
-    { "id": "lockfiles-caller", "kind": "calls", "workflow": "lockfiles-check.yml", "applies": "has-lockfile", "severity": "report" },
+    { "id": "gitignore-caller", "kind": "calls", "workflow": "gitignore-check.yml", "bundle": { "workflow": "repo-checks.yml", "input": "gitignore" }, "applies": "all", "severity": "required" },
+    { "id": "lockfiles-caller", "kind": "calls", "workflow": "lockfiles-check.yml", "bundle": { "workflow": "repo-checks.yml", "input": "lockfiles" }, "applies": "has-lockfile", "severity": "report" },
     { "id": "pr-standard-caller", "kind": "calls", "workflow": "pr-standard.yml", "applies": "all", "severity": "required" },
     { "id": "security-caller", "kind": "calls", "workflow": "security.yml", "applies": "all", "severity": "required" },
     { "id": "gate-concurrency", "kind": "concurrency", "workflow": "gate.yml", "applies": "all", "severity": "report" }
