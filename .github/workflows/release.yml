@@ -1,0 +1,20 @@
+# Opens and updates the release PR from the Conventional Commits on main;
+# merging it creates the tag vX.Y.Z, the GitHub release and CHANGELOG.md.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@9b6dc00c35e353c4f2c5df1f35d5be7c34737499 # v0.26.1
+    with:
+      app-client-id: ${{ vars.PX_RELEASE_PLEASE_APP_CLIENT_ID }}
+    secrets:
+      app-private-key: ${{ secrets.PX_RELEASE_PLEASE_APP_PRIVATE_KEY }}

@@ -4,7 +4,7 @@
 
 1.1 The `polinom-io` organization's `.github` repository. It is public. GitHub applies its community health files to every repo in the organization that does not have its own.
 
-1.2 It is not a product: no application code, no deployments, no releases.
+1.2 It is not a product: no application code and no deployments. It releases with release-please (`README.md` section 3).
 
 ## 2. What it holds
 
@@ -16,7 +16,7 @@
 
 2.4 The repo standard `standard/repo-standard.json`: one list of the files and shared workflow callers every polinom-io repo is expected to have, each element marked `required` or `report`. Tooling in other repos reads it; it has no effect on other repos by itself. `README.md` section 2 describes its fields.
 
-2.5 The repo's own CI in `.github/workflows/`: `ci.yml` (the `gitignore` job and the final `ci / gate`), `pr-standard.yml` and `security.yml`. Each only calls a shared reusable workflow from `px-workflows-public`, pinned by full commit SHA.
+2.5 The repo's own CI in `.github/workflows/`: `ci.yml` (the `gitignore` job and the final `ci / gate`), `pr-standard.yml`, `release.yml` and `security.yml`. Each only calls a shared reusable workflow from `px-workflows-public`, pinned by full commit SHA.
 
 ## 3. Users
 
