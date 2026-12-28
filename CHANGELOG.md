@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/polinom-io/.github/compare/v0.1.0...v0.2.0) (2026-12-28)
+
+
+### Features
+
+* **standard:** require the ci gate elements ([#54](https://github.com/polinom-io/.github/issues/54)) ([a66a710](https://github.com/polinom-io/.github/commit/a66a71058097ab47d24d1f0b9756e89b6a2a16ff))
+
 ## 0.1.0 (2026-12-28)
 
 
