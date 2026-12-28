@@ -1,6 +1,6 @@
 # .github roadmap
 
-Planned initiatives, pilots and ideas for this repo. Rules: `.ai/engineering/engineering.md`, section 13.
+Planned initiatives, pilots and ideas for this repo. Rules: `.ai/engineering/development-workflow.md`, section 13.
 
 ## 0. About this roadmap
 

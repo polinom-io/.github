@@ -1,3 +1,3 @@
 @AGENTS.md
 @.ai/global.md
-@.ai/engineering/engineering.md
+@.ai/engineering/development-workflow.md
